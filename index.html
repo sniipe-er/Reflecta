@@ -1,0 +1,990 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflecta - Vision Style Smart Mirror | Revolutionize Your Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --rose-gold-light: #d4a8a8;
+            --anthracite: #2a2a2a;
+            --soft-black: #0f0f0f;
+            --silver: #c0c0c0;
+            --taupe: #d2b49c;
+            --cream: #f0e6dc;
+            --text-light: #f5f1ee;
+            --text-muted: #b8b3ae;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            overflow-x: hidden;
+            background: linear-gradient(160deg, var(--soft-black) 0%, var(--anthracite) 40%, #1b1b1b 100%);
+            background-attachment: fixed;
+        }
+
+        /* Navigation */
+        nav {
+            border-bottom: 1px solid rgba(192, 192, 192, 0.25);
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(15, 15, 15, 0.90);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            background: rgba(18, 18, 18, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--cream);
+            position: relative;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+        }
+
+        .logo img {
+            width: 48px;
+            height: auto;
+            object-fit: contain;
+            background: transparent;
+            border: none;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(183, 110, 121, 0.5));
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--rose-gold), var(--silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 14px rgba(183, 110, 121, 0.35);
+        }
+
+        .logo::after {
+            content: '';
+            display: block;
+            margin-top: 4px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(135deg, rgba(183,110,121,0.9), rgba(192,192,192,0.5));
+            border-radius: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, var(--rose-gold), var(--silver));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: calc(100vh - 90px);
+            padding-top: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23d2b49c" stop-opacity="0.14"/><stop offset="100%" stop-color="%23d2b49c" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"><animate attributeName="r" values="100;150;100" dur="4s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="80" fill="url(%23a)"><animate attributeName="r" values="80;120;80" dur="5s" repeatCount="indefinite"/></circle></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--rose-gold), var(--silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            color: var(--text-muted);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rose-gold), var(--taupe));
+            color: var(--soft-black);
+            box-shadow: 0 10px 30px rgba(183, 110, 121, 0.35);
+            border: 1px solid rgba(183, 110, 121, 0.6);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(183, 110, 121, 0.5);
+            background: linear-gradient(135deg, var(--rose-gold-light), var(--taupe));
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--silver);
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.25);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.15), rgba(240, 230, 220, 0.15));
+            color: var(--rose-gold);
+            box-shadow: 0 0 30px rgba(192, 192, 192, 0.35);
+            border-color: var(--rose-gold);
+        }
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 600px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: float 6s ease-in-out infinite, glow 4s ease-in-out infinite alternate;
+            opacity: 0.9;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+            }
+            to {
+                box-shadow: 0 0 40px rgba(0, 212, 255, 0.3), 0 0 60px rgba(90, 103, 216, 0.2);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--rose-gold), var(--silver), var(--taupe));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 16px rgba(183, 110, 121, 0.5);
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Features Section */
+        .features {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(240, 230, 220, 0.05);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(192, 192, 192, 0.25);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(183, 110, 121, 0.2), 0 0 30px rgba(192, 192, 192, 0.2);
+            border-color: var(--rose-gold);
+            background: linear-gradient(145deg, rgba(210, 180, 150, 0.1), rgba(240, 230, 220, 0.08));
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--rose-gold), var(--taupe));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--silver));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(183, 110, 121, 0.25);
+            color: var(--soft-black);
+        }
+
+        /* Target Audience */
+        .audience {
+            text-align: center;
+        }
+
+        .audience-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .audience-type {
+            padding: 2.5rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .audience-type:hover {
+            transform: scale(1.05);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Pricing */
+        .pricing {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .price-card {
+            background: linear-gradient(145deg, rgba(20, 20, 20, 0.90), rgba(38, 33, 31, 0.80));
+            border-radius: 25px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(192, 192, 192, 0.25);
+            box-shadow: 0 16px 32px rgba(10, 10, 10, 0.5), 0 0 16px rgba(192, 192, 192, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .price-card.featured {
+            background: linear-gradient(145deg, rgba(183, 110, 121, 0.12), rgba(210, 180, 150, 0.1));
+            border-color: var(--rose-gold);
+            transform: scale(1.05);
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--rose-gold), var(--taupe));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: rgba(240, 230, 220, 0.08);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--rose-gold);
+            position: relative;
+        }
+
+        .stars {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose-gold), var(--taupe));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--soft-black);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--rose-gold-light), var(--taupe));
+            border-radius: 30px;
+            padding: 5rem 2rem;
+            margin: 5rem auto;
+            max-width: 800px;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(183, 110, 121, 0.15);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--taupe));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--soft-black);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 5% 1rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Metallic silver accent */
+        .metallic {
+            background: linear-gradient(135deg, #c0c0c0, #f8f8ff, #c0c0c0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glowing text effect */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3), 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Reflecta logo" />
+                <span>Reflecta</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#how">Comment ça marche</a></li>
+                <li><a href="#pricing">Tarifs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-content">
+            <h1>Découvrez une version plus intelligente de vous-même avec Vision Style</h1>
+            <p>Le miroir intelligent révolutionnaire qui allie analyse de mode propulsée par IA et technologie de pointe. Recevez des recommandations personnalisées, des essayages virtuels et des suggestions d&#39;ensemble selon la météo, le tout dans un design élégant.</p>
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    Découvrez maintenant
+                </a>
+                <a href="#how" class="btn btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Essayez Vision Style
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">À propos de Vision Style</h2>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3>Personnalisation par IA</h3>
+                <p>Vision Style apprend vos préférences, votre morphologie et votre historique de mode pour vous proposer des recommandations hyper-personnalisées qui évoluent avec vous.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-magic"></i></div>
+                <h3>Technologie de miroir intelligent</h3>
+                <p>Un affichage miroir avancé avec caméras intégrées et capteurs qui analysent vos tenues en temps réel, fournissant un feedback instantané et des suggestions de style.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3>Intelligence de la mode</h3>
+                <p>Combine l’expertise mode et l’IA pour comprendre les tendances, la théorie des couleurs et la compatibilité de style, pour des recommandations réellement pertinentes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title">Fonctionnalités révolutionnaires</h2>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                <h3>Recommandations de tenues IA</h3>
+                <p>Obtenez des suggestions de tenues intelligentes basées sur votre garde-robe, l’occasion et votre style personnel grâce à l’apprentissage automatique avancé.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                <h3>Analyse de style en temps réel</h3>
+                <p>Feedback instantané sur votre tenue actuelle avec analyse des couleurs, motifs, coupe et cohérence globale du look.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
+                <h3>Suggestions en fonction de la météo</h3>
+                <p>Recommandations adaptées aux conditions météorologiques pour rester élégant et confortable quel que soit le climat.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-vr-cardboard"></i></div>
+                <h3>Essayage virtuel</h3>
+                <p>Essayez des vêtements et accessoires virtuels avant d’acheter, avec rendu réaliste et analyse de la coupe.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Intégration du dressing intelligent</h3>
+                <p>Connectez votre dressing numérique pour suivre vos usages, combiner des tenues et gérer votre inventaire mode.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-share-alt"></i></div>
+                <h3>Partage social de style</h3>
+                <p>Partagez vos looks favoris et obtenez des avis, ou découvrez les styles tendance des influenceurs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="how-it-works">
+        <h2 class="section-title">Comment ça marche</h2>
+        <div class="steps">
+            <div class="step reveal">
+                <div class="step-number">1</div>
+                <h3>Scanner</h3>
+                <p>Placez-vous devant Vision Style et laissez nos caméras haute précision capturer votre tenue et votre silhouette.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-number">2</div>
+                <h3>Analyser</h3>
+                <p>Les algorithmes IA analysent instantanément les couleurs, motifs, coupe, compatibilité de style et tendances actuelles.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-number">3</div>
+                <h3>Recommander</h3>
+                <p>Recevez des recommandations personnalisées, des conseils de style et des idées de tenues adaptés à votre identité.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="audience">
+        <h2 class="section-title">Conçu pour les passionnés de style</h2>
+        <div class="audience-types">
+            <div class="audience-type reveal">
+                <i class="fas fa-user-graduate" style="font-size: 2.5rem; color: var(--rose-gold); margin-bottom: 1rem;"></i>
+                <h3>Étudiants</h3>
+                <p>Perfectionnez votre style de campus et faites des choix mode en toute confiance pour exprimer votre personnalité.</p>
+            </div>
+            <div class="audience-type reveal">
+                <i class="fas fa-users" style="font-size: 2.5rem; color: var(--rose-gold); margin-bottom: 1rem;"></i>
+                <h3>Jeunes adultes</h3>
+                <p>Élevez vos tenues quotidiennes et de soirée avec des conseils mode alimentés par IA.</p>
+            </div>
+            <div class="audience-type reveal">
+                <i class="fas fa-heart" style="font-size: 2.5rem; color: var(--rose-gold); margin-bottom: 1rem;"></i>
+                <h3>Amateurs de mode</h3>
+                <p>Restez à la pointe des tendances grâce à des recommandations personnalisées par notre assistant IA.</p>
+            </div>
+            <div class="audience-type reveal">
+                <i class="fas fa-camera" style="font-size: 2.5rem; color: var(--rose-gold); margin-bottom: 1rem;"></i>
+                <h3>Créateurs de contenu</h3>
+                <p>Créez des visuels éblouissants avec l’analyse du style et l’optimisation des looks pour votre audience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">Expérience style premium</h2>
+        <div class="pricing-grid">
+            <div class="price-card reveal">
+                <h3>Essentiel</h3>
+                <p>Introduction parfaite au style intelligent</p>
+                <div class="price">799&nbsp;DHS<span>unitaire</span></div>
+                <p style="margin: 2rem 0; color: #aaa;">
+                    Miroir Vision Style complet<br>
+                    Recommandations IA de base<br>
+                    Garantie 1 an<br>
+                    Installation gratuite + guide stylisme
+                </p>
+                <button class="btn btn-secondary">Commencer</button>
+            </div>
+            <div class="price-card featured reveal">
+                <h3>Premium</h3>
+                <p>Transformation mode complète</p>
+                <div class="price">1599&nbsp;DHS<span>unitaire</span></div>
+                <p style="margin: 2rem 0; color: #aaa;">
+                    Miroir Vision Style Pro<br>
+                    Fonctionnalités IA avancées<br>
+                    Essayage virtuel<br>
+                    Intégration dressing intelligent<br>
+                    Garantie 2 ans<br>
+                    Support premium
+                </p>
+                <button class="btn btn-primary">Améliorez votre style</button>
+            </div>
+            <div class="price-card reveal">
+                <h3>Élite</h3>
+                <p>Expérience luxe ultime</p>
+                <div class="price">6699&nbsp;DHS<span>unitaire</span></div>
+                <p style="margin: 2rem 0; color: #aaa;">
+                    Miroir Vision Style Élite<br>
+                    Toutes les fonctionnalités premium<br>
+                    Cadre personnalisé<br>
+                    Consultation de styliste personnelle<br>
+                    Garantie à vie<br>
+                    Service VIP
+                </p>
+                <button class="btn btn-secondary">Vivez le luxe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>Améliorez votre style dès aujourd'hui</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Rejoignez le futur de la mode avec Vision Style — où technologie et élégance se rencontrent.</p>
+        <a href="#pricing" class="btn btn-secondary">Découvrez Vision Style</a>
+    </div>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">Ce que disent les utilisateurs de Vision Style</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial reveal">
+                <div class="stars">★★★★★</div>
+                <p>"Vision Style a complètement changé ma routine du matin. Avant je passais 20 minutes à choisir ma tenue, maintenant j’ai le look parfait en 2 minutes !"</p>
+                <div class="author">
+                    <div class="author-avatar">MJ</div>
+                    <div>
+                        <strong>Maya Johnson</strong>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">Blogueuse mode, 24 ans</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial reveal">
+                <div class="stars">★★★★★</div>
+                <p>"En tant que créateur de contenu, Vision Style m’aide à être au top pour chaque shooting. L’outil d’essayage virtuel m’économise du temps et de l’argent."</p>
+                <div class="author">
+                    <div class="author-avatar">AR</div>
+                    <div>
+                        <strong>Alex Rivera</strong>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">Influenceur Instagram, 22 ans</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial reveal">
+                <div class="stars">★★★★★</div>
+                <p>"Les suggestions météo sont révolutionnaires ! Je n’arrive plus en cours avec une tenue inadaptée. Vision Style comprend mon style parfaitement."</p>
+                <div class="author">
+                    <div class="author-avatar">SL</div>
+                    <div>
+                        <strong>Sofia Liu</strong>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">Étudiante, 20 ans</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contactez-nous</h2>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 4rem; opacity: 0.9;">Des questions ? Nous sommes là pour vous aider. Contactez notre équipe.</p>
+        <div class="contact-info">
+            <div class="contact-item reveal">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h3>Email</h3>
+                    <p>support@reflecta.ma</p>
+                </div>
+            </div>
+            <div class="contact-item reveal">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                    <h3>Téléphone</h3>
+                    <p>05 37 00 55 41</p>
+                </div>
+            </div>
+            <div class="contact-item reveal">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h3>Bureau</h3>
+                    <p>Maroc, Salé</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Reflecta. Tous droits réservés. | <a href="#" style="color: var(--rose-gold); text-decoration: none;">Politique de confidentialité</a> | <a href="#" style="color: var(--rose-gold); text-decoration: none;">Conditions d'utilisation</a></p>
+        <div style="margin-top: 1rem;">
+            <a href="#" style="color: var(--rose-gold); margin: 0 1rem; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color: var(--rose-gold); margin: 0 1rem; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color: var(--rose-gold); margin: 0 1rem; text-decoration: none;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color: var(--rose-gold); margin: 0 1rem; text-decoration: none;"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+    </script>
+</body>
+</html>a
